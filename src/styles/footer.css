@@ -33,26 +33,5 @@ footer {
         justify-content: center;
         width: 100%;
     }
-    @media screen and (max-width: 600px) {
-    #footer_items {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-
-    .social-media-buttons {
-        justify-content: center;
-        width: 100%;
-    }
-
-    /* Inclusão: alvos de toque no rodapé/links em telas pequenas */
-    .social-media-buttons a {
-        width: 48px;
-        height: 48px;
-    }
-    .btn-link {
-        min-height: 44px;
-        align-items: center;
-    }
 }
-}
+
