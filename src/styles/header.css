@@ -115,3 +115,13 @@ header {
         font-size: 1.2rem;
     }
 }
+/* ... fim do @media screen and (max-width: 1170px) ... */
+}
+
+/* Inclusão: ergonomia de toque no cabeçalho */
+#mobile_btn,
+.btn-default,
+.btn-link,
+.social-media-buttons a {
+    touch-action: manipulation;
+}
