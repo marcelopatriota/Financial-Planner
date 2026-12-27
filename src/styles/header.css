@@ -50,11 +50,9 @@ header {
     font-size: 0.95rem;
     transition: color 0.3s ease;
 }
-
 .nav-item a:hover {
     color: var(--color-primary-5); /* Fica dourado ao passar o mouse */
 }
-
 /* Marcador de Seção Ativa (Linha inferior Dourada) */
 .nav-item.active a {
     color: var(--color-neutral-1); /* Fica branco puro */
