@@ -920,19 +920,3 @@ img {
     border-bottom: 2px solid var(--color-primary-5);
     padding-bottom: 4px;
 }
-html, body {
-    overflow-x: clip;
-}
-
-@media screen and (max-width: 768px) {
-    #home, #menu {
-        min-height: auto;
-    }
-    .insights-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .insight-card {
-        padding: 24px 20px;
-    }
-}
