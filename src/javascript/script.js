@@ -28,22 +28,76 @@ $(document).ready(function() {
 });
 
     // 3. Sombra no Header e Marcação do Menu Ativo ao Rolar a Página
-    const sections = $('section');
-    const navItems = $('.nav-item');
+    // Scrollspy calibrado para #planner, #insights e #biblioteca (com fallback de rolagem)
+const navItems = $('#nav_list .nav-item');
+const sectionMap = [
+    { id: 'home', index: 0 },
+    { id: 'menu', index: 1 },
+    { id: 'planner', index: 2 },
+    { id: 'insights', index: 3 },
+    { id: 'biblioteca', index: 4 }
+];
 
-    $(window).on('scroll', function () {
-        const header = $('header');
-        const isMobile = window.matchMedia('(max-width: 768px)').matches;
-        const sr = ScrollReveal({
-            origin: 'bottom',
-            distance: isMobile ? '20px' : '50px',
-            duration: isMobile ? 650 : 1000,
-        delay: 150,
-        reset: false,
-        mobile: false
-        });
-        let activeSectionIndex = 0;
+function setActiveNav(index) {
+    if (index < 0 || index >= navItems.length) return;
+    navItems.removeClass('active');
+    $(navItems[index]).addClass('active');
+}
 
+function syncScrollSpyFallback() {
+    const headerOffset = ($('header').outerHeight() || 90) + 40;
+    const scrollPos = $(window).scrollTop() + headerOffset;
+    const docHeight = $(document).height();
+    const winHeight = $(window).height();
+
+    // Garante "Biblioteca" ativa ao encostar no fim da página
+    if (window.scrollY + winHeight >= docHeight - 40) {
+        setActiveNav(4);
+        return;
+    }
+
+    let currentIndex = 0;
+    sectionMap.forEach(({ id, index }) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+            currentIndex = index;
+        }
+    });
+    setActiveNav(currentIndex);
+}
+
+if ('IntersectionObserver' in window) {
+    const trackedIds = ['planner', 'insights', 'biblioteca'];
+    const observer = new IntersectionObserver(
+        (entries) => {
+            const visible = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+            if (visible.length > 0) {
+                const found = sectionMap.find((s) => s.id === visible[0].target.id);
+                if (found) setActiveNav(found.index);
+            } else {
+                syncScrollSpyFallback();
+            }
+        },
+        {
+            rootMargin: '-120px 0px -55% 0px',
+            threshold: 0.05
+        }
+    );
+
+    trackedIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+    });
+
+    $(window).on('scroll.scrollspy', syncScrollSpyFallback);
+    syncScrollSpyFallback();
+} else {
+    $(window).on('scroll.scrollspy', syncScrollSpyFallback);
+    syncScrollSpyFallback();
+}
         // Corrige a sombra do header ao rolar
         if (scrollPosition <= 0) {
             header.css('box-shadow', 'none');
