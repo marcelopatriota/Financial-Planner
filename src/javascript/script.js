@@ -26,38 +26,69 @@ $(document).ready(function() {
         }
     });
 
-    // 3. Sombra no Header e Marcação do Menu Ativo ao Rolar a Página
-    const sections = $('section');
-    const navItems = $('.nav-item');
+    // 3. Sombra no Header e Scrollspy exato para Início, Processo, Planejador, Insights e Biblioteca
+const header = $('header');
+const navLinks = $('#nav_list .nav-item a');
+const navTargets = [
+    'home',
+    'menu',
+    'planner',
+    'insights',
+    'biblioteca'
+];
 
-    $(window).on('scroll', function () {
-        const header = $('header');
-        const scrollPosition = $(window).scrollTop() - header.outerHeight();
-
-        let activeSectionIndex = 0;
-
-        // Corrige a sombra do header ao rolar
-        if (scrollPosition <= 0) {
-            header.css('box-shadow', 'none');
-        } else {
-            header.css('box-shadow', '5px 1px 5px rgba(0, 0, 0, 0.1)'); 
-        }
-
-        // Identifica qual seção está visível na tela para pintar o link do menu de dourado
-        sections.each(function(i) {
-            const section = $(this);
-            const sectionTop = section.offset().top - 96;
-            const sectionBottom = sectionTop + section.outerHeight();
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-                activeSectionIndex = i;
-                return false; // Interrompe o laço assim que encontrar a seção
-            }
-        });
-
-        navItems.removeClass('active');
-        $(navItems[activeSectionIndex]).addClass('active');
+function activateNavById(sectionId) {
+    $('#nav_list .nav-item').removeClass('active');
+    const activeLink = $('#nav_list .nav-item a').filter(function () {
+        const href = $(this).attr('href') || '';
+        return href === '#' + sectionId || href.endsWith('#' + sectionId);
     });
+    activeLink.closest('.nav-item').addClass('active');
+}
+
+function updateHeaderAndSpy() {
+    const scrollTop = $(window).scrollTop();
+    const headerHeight = header.outerHeight() || 90;
+
+    if (scrollTop <= 0) {
+        header.css('box-shadow', 'none');
+    } else {
+        header.css('box-shadow', '5px 1px 5px rgba(0, 0, 0, 0.1)');
+    }
+
+    // Se chegou ao fim da página, destaca Biblioteca
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        activateNavById('biblioteca');
+        return;
+    }
+
+    const triggerLine = scrollTop + headerHeight + 80;
+    let currentId = 'home';
+
+    navTargets.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= triggerLine) {
+            currentId = id;
+        }
+    });
+
+    activateNavById(currentId);
+}
+
+// Atualiza imediatamente ao clicar no menu desktop
+navLinks.on('click', function () {
+    const href = $(this).attr('href') || '';
+    const hashIndex = href.indexOf('#');
+    if (hashIndex !== -1) {
+        const sectionId = href.slice(hashIndex + 1);
+        if (navTargets.includes(sectionId)) {
+            activateNavById(sectionId);
+        }
+    }
+});
+
+$(window).on('scroll resize', updateHeaderAndSpy);
+updateHeaderAndSpy();
 
 // 4. Animações de Aparição Suave (ScrollReveal)
     const sr = ScrollReveal({
