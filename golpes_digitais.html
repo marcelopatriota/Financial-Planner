@@ -205,6 +205,27 @@
       color: var(--text-secondary);
       font-size: 0.86rem;
     }
+    .article-container, .cta-box, .compliance-blocks {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    header.site-header {
+        position: relative;
+        padding: 14px 16px;
+    }
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .nav-links a {
+        margin-left: 0;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
   </style>
 </head>
 <body>
