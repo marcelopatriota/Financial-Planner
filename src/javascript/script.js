@@ -7,24 +7,25 @@ $(document).ready(function() {
     });
 
     // 2. Navegação Âncora (Smooth Scroll) ao clicar nos links do menu
-    $('nav a, #mobile_nav_list a').on('click', function(e) {
-        e.preventDefault(); // Evita o pulo seco padrão do HTML
-        
-        const targetId = $(this).attr('href'); // Identifica a seção de destino (ex: #menu)
-        // Calcula a posição do elemento na tela, descontando 90px para o header fixo não cobrir o título
-        const targetPosition = $(targetId).offset().top - 90; 
+    $('nav a, #mobile_nav_list a').on('click', function (e) {
+    const targetId = $(this).attr('href');
+    if (!targetId || targetId === '#' || !targetId.startsWith('#')) {
+        return; // Permite navegação normal para outras páginas (ex.: golpes_digitais.html)
+    }
+    const $target = $(targetId);
+    if (!$target.length) return;
 
-        // Executa a rolagem suave com duração de 800 milissegundos
-        $('html, body').animate({
-            scrollTop: targetPosition
-        }, 800);
+    e.preventDefault();
+    const headerOffset = $('header').outerHeight() || 90;
+    const targetPosition = Math.max(0, $target.offset().top - headerOffset - 12);
 
-        // Se o menu mobile estiver aberto, fecha automaticamente após o clique
-        if ($('#mobile_menu').hasClass('active')) {
-            $('#mobile_menu').removeClass('active');
-            $('#mobile_btn').find('i').removeClass('fa-x');
-        }
-    });
+    $('html, body').stop(true).animate({ scrollTop: targetPosition }, 650);
+
+    if ($('#mobile_menu').hasClass('active')) {
+        $('#mobile_menu').removeClass('active');
+        $('#mobile_btn').attr('aria-expanded', 'false').find('i').removeClass('fa-x').addClass('fa-bars');
+    }
+});
 
     // 3. Sombra no Header e Marcação do Menu Ativo ao Rolar a Página
     const sections = $('section');
