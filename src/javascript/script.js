@@ -87,8 +87,38 @@ navLinks.on('click', function () {
     }
 });
 
-$(window).on('scroll resize', updateHeaderAndSpy);
-updateHeaderAndSpy();
+const isHomePage = document.getElementById('planner') !== null && document.getElementById('insights') !== null;
+
+function updateHeaderShadow() {
+    const scrollTop = $(window).scrollTop();
+    if (scrollTop <= 0) {
+        header.css('box-shadow', 'none');
+    } else {
+        header.css('box-shadow', '5px 1px 5px rgba(0, 0, 0, 0.1)');
+    }
+}
+
+if (isHomePage) {
+    // Atualiza imediatamente ao clicar no menu desktop
+    navLinks.on('click', function () {
+        const href = $(this).attr('href') || '';
+        const hashIndex = href.indexOf('#');
+        if (hashIndex !== -1) {
+            const sectionId = href.slice(hashIndex + 1);
+            if (navTargets.includes(sectionId)) {
+                activateNavById(sectionId);
+            }
+        }
+    });
+
+    $(window).on('scroll resize', updateHeaderAndSpy);
+    updateHeaderAndSpy();
+} else {
+    // Nas páginas de artigos (consorcio.html, selic.html), mantém apenas a sombra do header
+    // e preserva o item marcado como .active no HTML (Insights)
+    $(window).on('scroll', updateHeaderShadow);
+    updateHeaderShadow();
+}
 
 // 4. Animações de Aparição Suave (ScrollReveal)
     const sr = ScrollReveal({
