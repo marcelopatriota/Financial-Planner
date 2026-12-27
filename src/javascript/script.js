@@ -7,97 +7,35 @@ $(document).ready(function() {
     });
 
     // 2. Navegação Âncora (Smooth Scroll) ao clicar nos links do menu
-    $('nav a, #mobile_nav_list a').on('click', function (e) {
-    const targetId = $(this).attr('href');
-    if (!targetId || targetId === '#' || !targetId.startsWith('#')) {
-        return; // Permite navegação normal para outras páginas (ex.: golpes_digitais.html)
-    }
-    const $target = $(targetId);
-    if (!$target.length) return;
+    $('nav a, #mobile_nav_list a').on('click', function(e) {
+        e.preventDefault(); // Evita o pulo seco padrão do HTML
+        
+        const targetId = $(this).attr('href'); // Identifica a seção de destino (ex: #menu)
+        // Calcula a posição do elemento na tela, descontando 90px para o header fixo não cobrir o título
+        const targetPosition = $(targetId).offset().top - 90; 
 
-    e.preventDefault();
-    const headerOffset = $('header').outerHeight() || 90;
-    const targetPosition = Math.max(0, $target.offset().top - headerOffset - 12);
+        // Executa a rolagem suave com duração de 800 milissegundos
+        $('html, body').animate({
+            scrollTop: targetPosition
+        }, 800);
 
-    $('html, body').stop(true).animate({ scrollTop: targetPosition }, 650);
-
-    if ($('#mobile_menu').hasClass('active')) {
-        $('#mobile_menu').removeClass('active');
-        $('#mobile_btn').attr('aria-expanded', 'false').find('i').removeClass('fa-x').addClass('fa-bars');
-    }
-});
+        // Se o menu mobile estiver aberto, fecha automaticamente após o clique
+        if ($('#mobile_menu').hasClass('active')) {
+            $('#mobile_menu').removeClass('active');
+            $('#mobile_btn').find('i').removeClass('fa-x');
+        }
+    });
 
     // 3. Sombra no Header e Marcação do Menu Ativo ao Rolar a Página
-    // Scrollspy calibrado para #planner, #insights e #biblioteca (com fallback de rolagem)
-const navItems = $('#nav_list .nav-item');
-const sectionMap = [
-    { id: 'home', index: 0 },
-    { id: 'menu', index: 1 },
-    { id: 'planner', index: 2 },
-    { id: 'insights', index: 3 },
-    { id: 'biblioteca', index: 4 }
-];
+    const sections = $('section');
+    const navItems = $('.nav-item');
 
-function setActiveNav(index) {
-    if (index < 0 || index >= navItems.length) return;
-    navItems.removeClass('active');
-    $(navItems[index]).addClass('active');
-}
+    $(window).on('scroll', function () {
+        const header = $('header');
+        const scrollPosition = $(window).scrollTop() - header.outerHeight();
 
-function syncScrollSpyFallback() {
-    const headerOffset = ($('header').outerHeight() || 90) + 40;
-    const scrollPos = $(window).scrollTop() + headerOffset;
-    const docHeight = $(document).height();
-    const winHeight = $(window).height();
+        let activeSectionIndex = 0;
 
-    // Garante "Biblioteca" ativa ao encostar no fim da página
-    if (window.scrollY + winHeight >= docHeight - 40) {
-        setActiveNav(4);
-        return;
-    }
-
-    let currentIndex = 0;
-    sectionMap.forEach(({ id, index }) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
-            currentIndex = index;
-        }
-    });
-    setActiveNav(currentIndex);
-}
-
-if ('IntersectionObserver' in window) {
-    const trackedIds = ['planner', 'insights', 'biblioteca'];
-    const observer = new IntersectionObserver(
-        (entries) => {
-            const visible = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-            if (visible.length > 0) {
-                const found = sectionMap.find((s) => s.id === visible[0].target.id);
-                if (found) setActiveNav(found.index);
-            } else {
-                syncScrollSpyFallback();
-            }
-        },
-        {
-            rootMargin: '-120px 0px -55% 0px',
-            threshold: 0.05
-        }
-    );
-
-    trackedIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-    });
-
-    $(window).on('scroll.scrollspy', syncScrollSpyFallback);
-    syncScrollSpyFallback();
-} else {
-    $(window).on('scroll.scrollspy', syncScrollSpyFallback);
-    syncScrollSpyFallback();
-}
         // Corrige a sombra do header ao rolar
         if (scrollPosition <= 0) {
             header.css('box-shadow', 'none');
@@ -143,3 +81,4 @@ if ('IntersectionObserver' in window) {
     // Animação do Rodapé
     sr.reveal('footer', { delay: 200, origin: 'bottom', distance: '40px' });
 });
+
