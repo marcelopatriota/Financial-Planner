@@ -42,21 +42,25 @@ header {
     gap: 48px;
 }
 
-.nav-item a {
+#nav_list .nav-item a {
+    display: inline-block;
     text-decoration: none;
-    color: var(--color-neutral-0); /* Texto em cinza claro */
+    color: var(--color-neutral-0);
     font-family: 'Montserrat', sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
-.nav-item a:hover {
-    color: var(--color-primary-5); /* Fica dourado ao passar o mouse */
+#nav_list .nav-item a:hover {
+    color: var(--color-primary-5);
 }
 /* Marcador de Seção Ativa (Linha inferior Dourada) */
-.nav-item.active a {
-    color: var(--color-neutral-1); /* Fica branco puro */
-    border-bottom: 2px solid var(--color-primary-5); /* Linha dourada sob o texto */
+#nav_list .nav-item.active a,
+#mobile_nav_list .nav-item.active a {
+    color: var(--color-neutral-1) !important;
+    border-bottom: 2px solid var(--color-primary-5);
     padding-bottom: 4px;
 }
 
