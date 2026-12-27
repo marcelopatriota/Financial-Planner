@@ -33,8 +33,15 @@ $(document).ready(function() {
 
     $(window).on('scroll', function () {
         const header = $('header');
-        const scrollPosition = $(window).scrollTop() - header.outerHeight();
-
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: isMobile ? '20px' : '50px',
+            duration: isMobile ? 650 : 1000,
+        delay: 150,
+        reset: false,
+        mobile: false
+        });
         let activeSectionIndex = 0;
 
         // Corrige a sombra do header ao rolar
