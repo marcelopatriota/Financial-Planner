@@ -56,12 +56,12 @@ header {
 }
 
 /* Marcador de Seção Ativa (Linha inferior Dourada) */
-#nav_list .nav-item.active a,
-#mobile_nav_list .nav-item.active a {
-    color: var(--color-neutral-1);
-    border-bottom: 2px solid var(--color-primary-5);
+.nav-item.active a {
+    color: var(--color-neutral-1); /* Fica branco puro */
+    border-bottom: 2px solid var(--color-primary-5); /* Linha dourada sob o texto */
     padding-bottom: 4px;
 }
+
 /* Oculta os elementos mobile no Desktop */
 #mobile_btn, #mobile_menu {
     display: none;
@@ -115,13 +115,4 @@ header {
         font-size: 1.2rem;
     }
 }
-/* ... fim do @media screen and (max-width: 1170px) ... */
-}
 
-/* Inclusão: ergonomia de toque no cabeçalho */
-#mobile_btn,
-.btn-default,
-.btn-link,
-.social-media-buttons a {
-    touch-action: manipulation;
-}
