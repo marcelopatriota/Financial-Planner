@@ -920,3 +920,10 @@ img {
     border-bottom: 2px solid var(--color-primary-5);
     padding-bottom: 4px;
 }
+#home,
+#menu,
+#planner,
+#insights,
+#biblioteca {
+    scroll-margin-top: 115px;
+}
