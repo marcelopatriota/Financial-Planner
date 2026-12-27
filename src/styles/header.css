@@ -56,12 +56,12 @@ header {
 }
 
 /* Marcador de Seção Ativa (Linha inferior Dourada) */
-.nav-item.active a {
-    color: var(--color-neutral-1); /* Fica branco puro */
-    border-bottom: 2px solid var(--color-primary-5); /* Linha dourada sob o texto */
+#nav_list .nav-item.active a,
+#mobile_nav_list .nav-item.active a {
+    color: var(--color-neutral-1);
+    border-bottom: 2px solid var(--color-primary-5);
     padding-bottom: 4px;
 }
-
 /* Oculta os elementos mobile no Desktop */
 #mobile_btn, #mobile_menu {
     display: none;
