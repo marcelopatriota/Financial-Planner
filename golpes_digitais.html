@@ -1,313 +1,308 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Engenharia Social, Curto-Circuito Racional e Ação Reativa | Marcelo Patriotta CFP®</title>
-  <meta name="description" content="O que a minissérie RAULs revela sobre curto-circuito racional, ação reativa e protocolos de proteção familiar no planejamento financeiro.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy-deep: #0A192F;
-      --navy-card: #112240;
-      --gold: #D4AF37;
-      --gold-muted: #C5A059;
-      --text-main: #E6F1FF;
-      --text-secondary: #A8B2D1;
-      --border-gold: rgba(212, 175, 55, 0.35);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O que a minissérie RAULs revela sobre curto-circuito racional, ação reativa e protocolos de proteção familiar no planejamento financeiro.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="src/styles/styles.css">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <title>Engenharia Social, Curto-Circuito Racional e Ação Reativa - Marcelo Patriotta | Planejador Financeiro CFP®</title>
 
-    body {
-      background-color: var(--navy-deep);
-      color: var(--text-main);
-      font-family: 'Lato', sans-serif;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- Estilos dedicados à leitura do artigo (compatível com styles.css) -->
+    <style>
+        .article-section {
+            padding: 120px 8% 80px 8%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
 
-    header.site-header {
-      background: rgba(10, 25, 47, 0.95);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 18px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #D4AF37;
+            transition: opacity 0.2s ease;
+        }
 
-    .header-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+        .article-back:hover {
+            opacity: 0.8;
+        }
 
-    .brand {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--gold);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
 
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.9rem;
-      margin-left: 20px;
-      transition: color 0.2s ease;
-    }
+        .article-title {
+            font-size: 2.2rem;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
+        .executive-summary {
+            background: rgba(10, 25, 47, 0.06);
+            border-left: 4px solid #D4AF37;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 36px;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
 
-    main.article-container {
-      max-width: 820px;
-      margin: 48px auto;
-      padding: 0 24px 64px;
-    }
+        .article-body h2 {
+            font-size: 1.55rem;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
 
-    .eyebrow {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
+        .article-body h3 {
+            font-size: 1.2rem;
+            margin-top: 26px;
+            margin-bottom: 10px;
+            color: #D4AF37;
+        }
 
-    h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      color: #FFFFFF;
-      margin-bottom: 20px;
-    }
+        .article-body p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
 
-    .meta {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin-bottom: 28px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-gold);
-    }
+        .article-body ol,
+        .article-body ul {
+            margin: 16px 0 24px 22px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
 
-    .executive-summary {
-      background: var(--navy-card);
-      border-left: 4px solid var(--gold);
-      padding: 20px 24px;
-      border-radius: 6px;
-      margin-bottom: 36px;
-    }
+        .article-body li {
+            margin-bottom: 10px;
+        }
 
-    .executive-summary h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
+        .article-quote {
+            margin: 28px 0;
+            padding: 20px 24px;
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 0 8px 8px 0;
+        }
 
-    h2.section-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-      margin-top: 38px;
-      margin-bottom: 14px;
-    }
+        .article-cta-box {
+            margin-top: 48px;
+            padding: 36px 32px;
+            background-color: #0A192F;
+            color: #ffffff;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            text-align: center;
+        }
 
-    p {
-      margin-bottom: 18px;
-      font-size: 1.04rem;
-    }
+        .article-cta-box h3 {
+            color: #D4AF37;
+            font-size: 1.45rem;
+            margin-bottom: 14px;
+        }
 
-    .protocol-list {
-      list-style: none;
-      display: grid;
-      gap: 16px;
-      margin: 24px 0 32px;
-    }
+        .article-cta-box p {
+            color: #e6e9ef;
+            max-width: 680px;
+            margin: 0 auto 24px auto;
+            line-height: 1.65;
+        }
 
-    .protocol-item {
-      background: var(--navy-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 8px;
-      padding: 18px 22px;
-    }
+        .article-signature {
+            margin-top: 24px;
+            font-size: 0.95rem;
+            color: #D4AF37;
+            font-weight: 600;
+        }
 
-    .protocol-item strong {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 6px;
-    }
+        .article-inline-link {
+            color: #D4AF37;
+            font-weight: 600;
+            text-decoration: underline;
+        }
 
-    .cta-box {
-      background: linear-gradient(135deg, rgba(17, 34, 64, 0.95), rgba(10, 25, 47, 0.98));
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 24px;
-      margin: 36px 0;
-    }
+        @media (max-width: 768px) {
+            .article-section {
+                padding: 100px 6% 60px 6%;
+            }
 
-    .cta-box p {
-      margin-bottom: 10px;
-    }
-
-    .library-box,
-    .compliance-blocks {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-gold);
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-
-    .library-box ul {
-      margin: 10px 0 0 20px;
-    }
-
-    .library-box li {
-      margin-bottom: 6px;
-    }
-
-    .compliance-blocks p {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .signature {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 18px;
-      font-size: 1rem;
-    }
-
-    footer.site-footer {
-      border-top: 1px solid var(--border-gold);
-      padding: 24px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-    }
-    .article-container, .cta-box, .compliance-blocks {
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-    header.site-header {
-        position: relative;
-        padding: 14px 16px;
-    }
-    .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-    .nav-links a {
-        margin-left: 0;
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
-    }
-}
-  </style>
+            .article-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="index.html">MARCELO PATRIOTTA • CFP®</a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="index.html#biblioteca">Biblioteca</a>
-        <a href="consorcio.html">Artigos</a>
-      </nav>
-    </div>
-  </header>
+    <header>
+        <nav id="navbar">
+            <!-- LOGO -->
+            <a href="index.html#home" id="nav_logo">
+                <img src="src/images/logo.png" alt="Marcelo Patriotta - Planejador Financeiro CFP®" class="brand-logo">
+            </a>
 
-  <main class="article-container">
-    <div class="eyebrow">Análise Comportamental • Hub Digital</div>
-    <h1>Engenharia Social, Curto-Circuito Racional e Ação Reativa: O Que a Série <em>RAULs</em> Revela Sobre a Proteção do Patrimônio Familiar</h1>
-    <div class="meta">Por Marcelo Patriotta — Planejador Financeiro CFP® • @marcelopatriotacfp</div>
+            <ul id="nav_list">
+                <li class="nav-item">
+                    <a href="index.html#home">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#menu">O Processo</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#planner">Sobre seu Planejador</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="index.html#insights">Insights</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#biblioteca">Biblioteca</a>
+                </li>
+            </ul>
 
-    <section class="executive-summary" aria-label="Resumo Executivo">
-      <h2>Resumo Executivo</h2>
-      <p>A repercussão da minissérie <em>RAULs</em> evidencia que o estelionato moderno não depende da ingenuidade da vítima, mas da exploração de um curto-circuito racional e de respostas em ação reativa amplificadas pela perda das fronteiras físicas no celular. A proteção patrimonial de longo prazo exige substituir a autoconfiança por protocolos simples de pausa, dupla checagem e combinado familiar.</p>
-    </section>
+            <a href="index.html#insights" class="btn-default" style="text-decoration: none;">
+                Explorar Insights
+            </a>
 
-    <article>
-      <p>Sempre que produções audiovisuais sobre estelionatários ganham repercussão — como ocorreu com a minissérie <strong>RAULs</strong> —, o debate público costuma se dividir entre a curiosidade sobre os esquemas e o julgamento silencioso de quem sofreu o prejuízo. Na prática, a frase <em>"comigo isso nunca aconteceria"</em> parte de uma premissa frágil: a de que escolaridade, cargo ou experiência financeira tornam alguém imune a golpes.</p>
+            <button id="mobile_btn" type="button" aria-expanded="false" aria-controls="mobile_menu" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
 
-      <p>Sob a ótica do planejamento financeiro e da economia comportamental, o golpe não avalia o repertório técnico de uma pessoa no vácuo; ele avalia o estado de atenção sob pressão em um instante específico.</p>
+        <div id="mobile_menu">
+            <ul id="mobile_nav_list">
+                <li class="nav-item">
+                    <a href="index.html#home">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#menu">O Processo</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#planner">Sobre Seu Planejador</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="index.html#insights">Insights</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#biblioteca">Biblioteca</a>
+                </li>
+            </ul>
 
-      <h2 class="section-title">1. A Porta Mudou de Lugar: Sem Fronteiras Físicas</h2>
-      <p>Com o acesso massificado às redes sociais e aos aplicativos de mensagens, os limites físicos deixaram de funcionar como filtro natural. Hoje, a porta de entrada para a rotina e para o patrimônio de uma família é a tela do celular — por meio de um aplicativo de bate-papo, de uma oferta imperdível ou de uma ameaça impensável apresentada com aparência de urgência.</p>
+            <a href="index.html#insights" class="btn-default" style="text-decoration: none;">
+                Explorar Insights
+            </a>
+        </div>
+    </header>
 
-      <h2 class="section-title">2. Como a Engenharia Social Vence a Razão</h2>
-      <p>Na maioria das ocorrências, o estelionatário não começa tentando quebrar uma senha por força técnica; ele busca contornar o filtro deliberativo por meio de engenharia social. Ao explorar gatilhos como o <strong>medo de perder</strong>, a <strong>pressa de ajudar</strong> ou o <strong>piloto automático da rotina</strong>, o estímulo empurra o indivíduo para uma <strong>ação reativa</strong>, reduzindo a margem para verificação objetiva.</p>
+    <main id="content">
+        <article class="article-section">
+            <a href="index.html#insights" class="article-back">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para Insights &amp; Análises
+            </a>
 
-      <h2 class="section-title">3. O Custo do Silêncio e o Papel da Família</h2>
-      <p>A vergonha de admitir uma falha — ou mesmo um quase-golpe — costuma produzir o efeito oposto ao desejado: isola a vítima, atrasa medidas de contenção e impede que os demais membros da família reconheçam o padrão. Tratar a segurança digital e comportamental como tabu enfraquece a rede de apoio justamente quando ela mais importa.</p>
+            <div class="article-meta">
+                <span class="insight-tag">Educação Comportamental</span>
+                <span class="insight-date">Dez 2026</span>
+                <span><i class="fa-regular fa-clock"></i> Leitura: 4 min</span>
+            </div>
 
-      <h2 class="section-title">4. A Barreira Racional: 3 Degraus de Contenção</h2>
-      <p>Como a atenção isolada falha em algum momento, a resposta mais robusta reside em interpor um protocolo entre o estímulo externo e a decisão financeira:</p>
+            <h1 class="article-title">
+                Engenharia Social, Curto-Circuito Racional e Ação Reativa: O Que a Série <em>RAULs</em> Revela Sobre a Proteção do Patrimônio Familiar
+            </h1>
 
-      <ul class="protocol-list">
-        <li class="protocol-item">
-          <strong>1. Pausa Obrigatória</strong>
-          Nenhuma movimentação fora da rotina deve ser executada sob urgência imposta por terceiros.
-        </li>
-        <li class="protocol-item">
-          <strong>2. Dupla Checagem</strong>
-          Solicitações atípicas precisam ser confirmadas por canal independente — ligação de voz para número já conhecido, chamada de vídeo ou validação presencial.
-        </li>
-        <li class="protocol-item">
-          <strong>3. Combinado Familiar</strong>
-          Cônjuge, pais e demais integrantes devem pactuar uma palavra-chave para cenários sensíveis, ajustar limites operacionais nos aplicativos e compartilhar abertamente tentativas de golpe.
-        </li>
-      </ul>
+            <div class="executive-summary">
+                <strong>Resumo Executivo:</strong> A repercussão da minissérie <em>RAULs</em> evidencia que o estelionato moderno não depende da ingenuidade da vítima, mas da exploração de um curto-circuito racional e de respostas em ação reativa amplificadas pela perda das fronteiras físicas no celular. A proteção patrimonial de longo prazo exige substituir a autoconfiança por protocolos simples de pausa, dupla checagem e combinado familiar.
+            </div>
 
-      <h2 class="section-title">Conclusão</h2>
-      <p>O planejamento financeiro evolui em degraus — reserva de emergência, acumulação consistente, projetos bem dimensionados e legado —, mas a disciplina de anos pode ser abalada por um único impulso não filtrado. Reconhecer a existência do curto-circuito racional e estruturar a <strong>Barreira Racional</strong> na rotina doméstica protege tanto os recursos acumulados quanto a tranquilidade familiar.</p>
+            <div class="article-body">
+                <p>Sempre que produções audiovisuais sobre estelionatários ganham repercussão — como ocorreu com a minissérie <strong>RAULs</strong> —, o debate público costuma se dividir entre a curiosidade sobre os esquemas e o julgamento silencioso de quem sofreu o prejuízo. Na prática, a frase <em>"comigo isso nunca aconteceria"</em> parte de uma premissa frágil: a de que escolaridade, cargo ou experiência financeira tornam alguém imune a golpes.</p>
 
-      <div class="cta-box">
-        <p><strong>Segue e compartilha</strong> esta análise com amigos e familiares, e acompanhe os demais conteúdos no <strong>Hub Digital</strong> (acesso pelo <strong>link na bio</strong> em <code>@marcelopatriotacfp</code>).</p>
-      </div>
+                <p>Sob a ótica do planejamento financeiro e da economia comportamental, o golpe não avalia o repertório técnico de uma pessoa no vácuo; ele avalia o estado de atenção sob pressão em um instante específico.</p>
 
-      <section class="library-box" aria-label="Biblioteca do Planejador">
-        <strong>Leituras Recomendadas (A Biblioteca do Planejador):</strong>
-        <ul>
-          <li><em>Rápido e Devagar: Duas Formas de Pensar</em> — Daniel Kahneman.</li>
-          <li><em>A Psicologia Financeira</em> — Morgan Housel.</li>
-        </ul>
-      </section>
+                <h2>1. A Porta Mudou de Lugar: Sem Fronteiras Físicas</h2>
+                <p>Com o acesso massificado às redes sociais e aos aplicativos de mensagens, os limites físicos deixaram de funcionar como filtro natural. Hoje, a porta de entrada para a rotina e para o patrimônio de uma família é a tela do celular — por meio de um aplicativo de bate-papo, de uma oferta imperdível ou de uma ameaça impensável apresentada com aparência de urgência.</p>
 
-      <section class="compliance-blocks" aria-label="Avisos Legais e Compliance">
-        <p><strong>Transparência de Afiliação:</strong> As indicações de livros, Audible e Kindle Unlimited presentes no Hub Digital podem conter links de afiliado; caso você adquira alguma obra por meio deles, o projeto pode receber comissão sem custo adicional para você.</p>
-        <p><strong>Aviso Legal:</strong> Conteúdo estritamente educativo e informativo, expressando exclusivamente a opinião pessoal do autor. Não constitui recomendação de investimentos, consultoria financeira individualizada ou orientação jurídica, e não representa o posicionamento de instituições empregadoras, da Planejar, da ANBIMA ou de qualquer instituição financeira, pública ou privada.</p>
-        <p><strong>Marcas Registradas e Código de Ética:</strong> CFP®, CERTIFIED FINANCIAL PLANNER® e a marca de certificação são marcas registradas de propriedade da Financial Planning Standards Board Ltd. (FPSB) fora dos Estados Unidos, utilizadas no Brasil sob licença pela Planejar — Associação Brasileira de Planejamento Financeiro. Profissional certificado CFP® (Planejar nº 50474), CPA e C-Pro R (ANBIMA).</p>
-        <p class="signature">Marcelo Patriotta — Planejador Financeiro CFP®</p>
-      </section>
-    </article>
-  </main>
+                <h2>2. Como a Engenharia Social Vence a Razão</h2>
+                <p>Na maioria das ocorrências, o estelionatário não começa tentando quebrar uma senha por força técnica; ele busca contornar o filtro deliberativo por meio de engenharia social. Ao explorar gatilhos como o <strong>medo de perder</strong>, a <strong>pressa de ajudar</strong> ou o <strong>piloto automático da rotina</strong>, o estímulo empurra o indivíduo para uma <strong>ação reativa</strong>, reduzindo a margem para verificação objetiva.</p>
 
-  <footer class="site-footer">
-    Hub Digital • Planejamento Financeiro e Educação Comportamental
-  </footer>
+                <h2>3. O Custo do Silêncio e o Papel da Família</h2>
+                <p>A vergonha de admitir uma falha — ou mesmo um quase-golpe — costuma produzir o efeito oposto ao desejado: isola a vítima, atrasa medidas de contenção e impede que os demais membros da família reconheçam o padrão. Tratar a segurança digital e comportamental como tabu enfraquece a rede de apoio justamente quando ela mais importa.</p>
+
+                <h2>4. A Barreira Racional: 3 Degraus de Contenção</h2>
+                <p>Como a atenção isolada falha em algum momento, a resposta mais robusta reside em interpor um protocolo entre o estímulo externo e a decisão financeira:</p>
+
+                <ol>
+                    <li><strong>Pausa Obrigatória:</strong> Nenhuma movimentação fora da rotina deve ser executada sob urgência imposta por terceiros.</li>
+                    <li><strong>Dupla Checagem:</strong> Solicitações atípicas precisam ser confirmadas por canal independente — ligação de voz para número já conhecido, chamada de vídeo ou validação presencial.</li>
+                    <li><strong>Combinado Familiar:</strong> Cônjuge, pais e demais integrantes devem pactuar uma palavra-chave para cenários sensíveis, ajustar limites operacionais nos aplicativos e compartilhar abertamente tentativas de golpe.</li>
+                </ol>
+
+                <h2>Comportamento e Leituras Recomendadas</h2>
+                <p>Em <a href="https://link.amazon/B0ilqZomj" target="_blank" rel="noopener noreferrer" class="article-inline-link">Rápido e Devagar</a>, Daniel Kahneman explora como o Sistema 1 (rápido e intuitivo) costuma assumir o controle antes que o Sistema 2 (deliberativo) faça a checagem necessária. Já Morgan Housel, em <a href="https://link.amazon/B0iQqyFU4" target="_blank" rel="noopener noreferrer" class="article-inline-link">A Psicologia Financeira</a>, reforça que preservar o patrimônio construído exige tanto comportamento quanto técnica. Todas essas obras também podem ser acompanhadas via <a href="https://link.amazon/A05t7SoRa" target="_blank" rel="noopener noreferrer" class="article-inline-link">Audible</a> ou <a href="https://link.amazon/A07fVSO9l" target="_blank" rel="noopener noreferrer" class="article-inline-link">Kindle Unlimited</a>.</p>
+                <p style="font-size: 0.85rem; opacity: 0.8;"><em>Nota de transparência: Os links de livros e plataformas de leitura acima (Amazon, Kindle e Audible) são links de afiliado e podem gerar eventual comissão sem nenhum custo adicional para o leitor.</em></p>
+
+                <h2>Conclusão</h2>
+                <p>O planejamento financeiro evolui em degraus — reserva de emergência, acumulação consistente, projetos bem dimensionados e legado —, mas a disciplina de anos pode ser abalada por um único impulso não filtrado. Reconhecer a existência do curto-circuito racional e estruturar a <strong>Barreira Racional</strong> na rotina doméstica protege tanto os recursos acumulados quanto a tranquilidade familiar.</p>
+            </div>
+
+            <!-- CTA INSTITUCIONAL -->
+            <div class="article-cta-box">
+                <h3>Aprofunde seus estudos em planejamento financeiro</h3>
+                <p>Segue e compartilha esta análise com amigos e familiares, e conheça as obras essenciais selecionadas na Biblioteca do Planejador.</p>
+                <a href="index.html#biblioteca" class="btn-default" style="text-decoration: none;">
+                    Acessar a Biblioteca do Planejador <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+                <div class="article-signature">
+                    Marcelo Patriotta - Planejador Financeiro CFP® | @marcelopatriotacfp
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div style="padding: 0 8%;">
+            <!-- INÍCIO DO BLOCO DE COMPLIANCE -->
+            <div style="font-size: 0.75rem; line-height: 1.4; opacity: 0.8; margin-bottom: 20px; text-align: left;">
+                <p style="margin-bottom: 10px;">
+                    <strong>Aviso Legal, Independência e Transparência:</strong> Este espaço tem caráter estritamente educacional e informativo. Os conteúdos aqui publicados expressam exclusivamente a visão técnica e pessoal de Marcelo Patriotta, não constituem oferta, recomendação, consultoria individualizada ou direcionamento de quaisquer produtos, serviços ou instituições financeiras, públicas ou privadas, e não refletem o posicionamento institucional de seus empregadores, da Planejar ou da ANBIMA.
+                </p>
+                <p style="margin-bottom: 10px;">
+                    <strong>Transparência de Afiliação:</strong> Alguns links de livros e plataformas de leitura (Amazon, Kindle e Audible) presentes na seção <em>Biblioteca do Planejador</em> podem ser links de afiliado, podendo gerar eventual comissão sem nenhum custo adicional para o leitor.
+                </p>
+                <p>
+                    <strong>Marcas Registradas e Código de Ética:</strong> A marca CFP® pertence ao Financial Planning Standards Board Ltd. (FPSB) fora do território norte-americano. A Planejar — Associação Brasileira de Planejamento Financeiro é a entidade autorizada pelo FPSB para a concessão e administração dessa marca no Brasil. Compromisso de conduta regido pelo <a href="https://www.planejar.org.br/conheca-o-codigo-de-etica" target="_blank" rel="noopener noreferrer" style="color: #D4AF37; text-decoration: underline;">Código de Ética da Planejar</a>.
+                </p>
+            </div>
+            <!-- FIM DO BLOCO DE COMPLIANCE -->
+
+            <div id="footer_items">
+                <span id="copyright">
+                    © 2026 Marcelo Patriotta. Todos os direitos reservados.
+                </span>
+
+                <div class="social-media-buttons">
+                    <a href="https://www.instagram.com/marcelopatriotacfp" rel="noopener noreferrer" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/javascript/script.js"></script>
 </body>
 </html>
