@@ -6,25 +6,41 @@ $(document).ready(function() {
         $('#mobile_btn').find('i').toggleClass('fa-x'); // Troca o ícone de hambúrguer para o "X"
     });
 
-    // 2. Navegação Âncora (Smooth Scroll) ao clicar nos links do menu
-    $('nav a, #mobile_nav_list a').on('click', function(e) {
-        e.preventDefault(); // Evita o pulo seco padrão do HTML
-        
-        const targetId = $(this).attr('href'); // Identifica a seção de destino (ex: #menu)
-        // Calcula a posição do elemento na tela, descontando 90px para o header fixo não cobrir o título
-        const targetPosition = $(targetId).offset().top - 90; 
+    // 2. Navegação Âncora (Smooth Scroll) para mesma página e entre páginas
+$('nav a, #mobile_nav_list a').on('click', function (e) {
+    const rawHref = $(this).attr('href');
+    if (!rawHref || rawHref === '#') return;
 
-        // Executa a rolagem suave com duração de 800 milissegundos
-        $('html, body').animate({
-            scrollTop: targetPosition
-        }, 800);
+    const url = new URL(rawHref, window.location.href);
+    const samePage =
+        url.origin === window.location.origin &&
+        url.pathname.replace(/\/+$/, '') === window.location.pathname.replace(/\/+$/, '');
 
-        // Se o menu mobile estiver aberto, fecha automaticamente após o clique
+    // Se for link para outra página (ex.: de golpes_digitais.html para index.html#home),
+    // deixa o navegador navegar normalmente até a página e o hash
+    if (!samePage) return;
+
+    // Se estiver na mesma página e houver hash (#home, #menu, #planner, #insights, #biblioteca)
+    if (url.hash) {
+        const $target = $(url.hash);
+        if (!$target.length) return;
+
+        e.preventDefault();
+        const headerOffset = $('header').outerHeight() || 90;
+        const targetPosition = Math.max(0, $target.offset().top - headerOffset - 12);
+
+        $('html, body').stop(true).animate({ scrollTop: targetPosition }, 650);
+
         if ($('#mobile_menu').hasClass('active')) {
             $('#mobile_menu').removeClass('active');
-            $('#mobile_btn').find('i').removeClass('fa-x');
+            $('#mobile_btn')
+                .attr('aria-expanded', 'false')
+                .find('i')
+                .removeClass('fa-x')
+                .addClass('fa-bars');
         }
-    });
+    }
+});
 
     // 3. Sombra no Header e Scrollspy exato para Início, Processo, Planejador, Insights e Biblioteca
 const header = $('header');
